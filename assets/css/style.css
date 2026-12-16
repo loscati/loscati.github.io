@@ -11,8 +11,10 @@
      monitors) but never gets uncomfortably narrow or absurdly wide. */
   --max-width: clamp(45rem, 50vw, 68rem);
   --gap: 1.25rem;
-  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-heading: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  /* --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; */
+  --font-body: Charter, "Bitstream Charter", "Noto Serif", "Sitka Text", Cambria, serif;
+  --font-heading: var(--font-body);
+  /* --font-heading: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; */
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --color-bg: #0d1411;        /* near-black, faint green undertone */
