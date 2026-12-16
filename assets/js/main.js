@@ -18,6 +18,17 @@
   });
 })();
 
+// Kramdown footnotes -> margin notes (see "Sidenotes" in style.css).
+// CSS anchor positioning does the layout; here we only pair each note
+// with its reference, since kramdown's ids can't be used as anchor names.
+document.querySelectorAll('.footnotes li[id^="fn:"]').forEach(function (li, i) {
+  var ref = document.getElementById("fnref:" + li.id.slice(3));
+  if (!ref) return;
+  var name = "--sn-ref-" + i;
+  ref.style.setProperty("anchor-name", name);
+  li.style.setProperty("position-anchor", name);
+});
+
 // Minimal photo lightbox, built on the native <dialog> element.
 // Works with any number of .gallery-item buttons on the page.
 (function () {

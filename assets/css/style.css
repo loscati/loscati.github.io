@@ -486,6 +486,49 @@ blockquote {
   line-height: 1.5;
 }
 
+/* ---------- Footnotes / Sidenotes ---------- */
+/* Fallback (narrow viewport or no anchor support): ordinary endnotes,
+   separated from the article by a simple rule. */
+.footnotes {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Kramdown footnotes are moved to the right margin with CSS anchor
+   positioning (main.js only names each reference/note pair). When the
+   browser or the viewport can't support that, the fallback above
+   stays. */
+@supports (anchor-name: --sn) {
+  @media (min-width: 80rem) {
+    main.container { position: relative; }
+
+    .footnotes[role="doc-endnotes"] { margin: 0; padding: 0; border-top: 0; }
+    .footnotes ol { list-style: none; margin: 0; padding: 0; counter-reset: sn; }
+    .footnotes li {
+      counter-increment: sn;
+      position: absolute;
+      anchor-name: --sn-note; /* shared name: each note stacks under the previous one */
+      left: 100%;
+      margin-left: 1.5rem;
+      width: 14rem;
+      top: max(anchor(top), anchor(--sn-note bottom, -1rem) + 1rem);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      text-align: left;
+      overflow-wrap: anywhere;
+      color: var(--color-muted);
+    }
+    .footnotes li p { margin: 0; }
+    .footnotes li > p:first-child::before {
+      content: counter(sn);
+      color: var(--color-accent);
+      margin-right: 0.25rem;
+    }
+    .footnotes li .reversefootnote { opacity: 0.5; }
+  }
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   border-top: 1px solid var(--color-border);
