@@ -153,3 +153,8 @@ document.querySelectorAll('.footnotes li[id^="fn:"]').forEach(function (li, i) {
     }
   });
 })();
+
+// Make h1-h3 headings linkable with a hover permalink.
+document.querySelectorAll("main h1[id], main h2[id], main h3[id]").forEach(function (h) {
+  h.insertAdjacentHTML("beforeend", '<a class="heading-anchor" href="#' + h.id + '" aria-label="Link to this section">¶</a>');
+});
